@@ -454,9 +454,9 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
 .mast-shot figcaption{margin-top:12px;font-size:var(--fs-xs);color:var(--muted)}
 .mast-shot figcaption a{display:inline-block;padding:4px 2px;margin:-4px 0;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:1100px){
-  .mast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:start}
-  .mast>*{grid-column:1}
-  .mast>.mast-shot{display:block;grid-column:2;grid-row:1/span 5;align-self:center}
+  .mast-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:start}
+  .mast-in>*{grid-column:1}
+  .mast-in>.mast-shot{display:block;grid-column:2;grid-row:1/span 5;align-self:center}
 }
 /* kiemelt kártyák: a kép kitölti a kártya magasságát, nincs üres sáv fölötte */
 @media (min-width:761px){
@@ -483,6 +483,40 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
 .cmail a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .copy-mail{font:inherit;font-size:var(--fs-xs);font-weight:500;color:var(--ink);background:transparent;border:1.5px solid rgba(18,35,31,.35);border-radius:var(--r-full);padding:6px 12px;cursor:pointer}
 .copy-mail:active{transform:scale(.97)}
+
+/* ═══ Hero „B”: görgetésre lejátszódó hero (csak html.hero-b) ═══ */
+.mast-replay,.mast-range{display:none}
+html.hero-b .mast-shot{display:none!important}
+html.hero-b .mast-replay{display:block;margin-top:var(--sp-3)}
+.mast-replay a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:var(--fs-sm);font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--paper-3);text-underline-offset:4px}
+.mast-replay svg{width:14px;height:14px;flex:none}
+@media (prefers-reduced-motion:reduce){html.hero-b .mast-replay{display:none}}
+html.hero-b .mast-range{display:block;margin:var(--sp-6) 0 0}
+.mr-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--ink-deep);border:1px solid var(--paper-3);box-shadow:var(--e-2)}
+.mr-stage{position:absolute;inset:0;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .28s var(--ease),transform .28s var(--ease);pointer-events:none}
+.mr-stage.is-on{opacity:1;transform:none}
+.mr-stage.was{transform:translateY(-14px) scale(.985)}
+.mr-stage img,.mr-stage video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.mr-caps{position:relative;margin-top:12px;min-height:3.2em}
+.mr-cap{position:absolute;inset:0 0 auto 0;margin:0;font-size:var(--fs-sm);color:var(--muted);opacity:0;transition:opacity .22s var(--ease);pointer-events:none}
+.mr-cap.is-on{opacity:1;pointer-events:auto}
+.mr-cap a{display:inline-flex;align-items:center;gap:.3em;padding:4px 2px;color:var(--ink);font-weight:500;white-space:nowrap}
+.mr-cap a svg{width:14px;height:14px}
+.mr-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mr-step{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:44px;padding:8px 0 4px;border:0;background:none;cursor:pointer;font:inherit;font-size:var(--fs-xs);font-weight:500;color:var(--muted);text-align:left}
+.mr-step>span:first-of-type{display:none}
+.mr-step i{display:block;width:100%;height:3px;border-radius:3px;background:var(--paper-3);overflow:hidden}
+.mr-step i b{display:block;height:100%;width:0;background:var(--ink);transition:width .12s linear}
+.mr-step.is-on{color:var(--ink)}
+.mr-step.is-done i b{width:100%}
+.mr-step:focus-visible{outline:2.5px solid var(--amber-text);outline-offset:3px;border-radius:4px}
+/* asztali gépen: a hero a fejléc alatt rögzül, és a görgetés lépteti a három munkát */
+@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+  html.hero-b .mast{height:calc(100vh + 1500px);padding-block:0}
+  html.hero-b .mast-in{position:sticky;top:var(--hdr,68px);min-height:calc(100vh - var(--hdr,68px));align-content:center;padding-block:32px}
+  html.hero-b .mast-in>.mast-range{display:block;grid-column:2;grid-row:1/span 6;align-self:center;margin:0}
+}
+@media (min-width:1100px){html.hero-b .mast-in{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:48px}html.hero-b .mast-in>.mast-range{grid-column:2;grid-row:1/span 6;align-self:center;margin:0}}
 
 .bl-wrap{max-width:var(--maxw-narrow);margin:0 auto;padding:0 var(--sp-5)}
 .bl-head{padding-block:clamp(40px,7vw,80px) clamp(20px,3vw,34px)}

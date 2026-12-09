@@ -483,9 +483,9 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
 .mast-shot figcaption{margin-top:12px;font-size:var(--fs-xs);color:var(--muted)}
 .mast-shot figcaption a{display:inline-block;padding:4px 2px;margin:-4px 0;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:1100px){
-  .mast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:start}
-  .mast>*{grid-column:1}
-  .mast>.mast-shot{display:block;grid-column:2;grid-row:1/span 5;align-self:center}
+  .mast-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:start}
+  .mast-in>*{grid-column:1}
+  .mast-in>.mast-shot{display:block;grid-column:2;grid-row:1/span 5;align-self:center}
 }
 /* kiemelt kártyák: a kép kitölti a kártya magasságát, nincs üres sáv fölötte */
 @media (min-width:761px){
@@ -512,6 +512,40 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
 .cmail a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .copy-mail{font:inherit;font-size:var(--fs-xs);font-weight:500;color:var(--ink);background:transparent;border:1.5px solid rgba(18,35,31,.35);border-radius:var(--r-full);padding:6px 12px;cursor:pointer}
 .copy-mail:active{transform:scale(.97)}
+
+/* ═══ Hero „B”: görgetésre lejátszódó hero (csak html.hero-b) ═══ */
+.mast-replay,.mast-range{display:none}
+html.hero-b .mast-shot{display:none!important}
+html.hero-b .mast-replay{display:block;margin-top:var(--sp-3)}
+.mast-replay a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:var(--fs-sm);font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--paper-3);text-underline-offset:4px}
+.mast-replay svg{width:14px;height:14px;flex:none}
+@media (prefers-reduced-motion:reduce){html.hero-b .mast-replay{display:none}}
+html.hero-b .mast-range{display:block;margin:var(--sp-6) 0 0}
+.mr-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--ink-deep);border:1px solid var(--paper-3);box-shadow:var(--e-2)}
+.mr-stage{position:absolute;inset:0;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .28s var(--ease),transform .28s var(--ease);pointer-events:none}
+.mr-stage.is-on{opacity:1;transform:none}
+.mr-stage.was{transform:translateY(-14px) scale(.985)}
+.mr-stage img,.mr-stage video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.mr-caps{position:relative;margin-top:12px;min-height:3.2em}
+.mr-cap{position:absolute;inset:0 0 auto 0;margin:0;font-size:var(--fs-sm);color:var(--muted);opacity:0;transition:opacity .22s var(--ease);pointer-events:none}
+.mr-cap.is-on{opacity:1;pointer-events:auto}
+.mr-cap a{display:inline-flex;align-items:center;gap:.3em;padding:4px 2px;color:var(--ink);font-weight:500;white-space:nowrap}
+.mr-cap a svg{width:14px;height:14px}
+.mr-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mr-step{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:44px;padding:8px 0 4px;border:0;background:none;cursor:pointer;font:inherit;font-size:var(--fs-xs);font-weight:500;color:var(--muted);text-align:left}
+.mr-step>span:first-of-type{display:none}
+.mr-step i{display:block;width:100%;height:3px;border-radius:3px;background:var(--paper-3);overflow:hidden}
+.mr-step i b{display:block;height:100%;width:0;background:var(--ink);transition:width .12s linear}
+.mr-step.is-on{color:var(--ink)}
+.mr-step.is-done i b{width:100%}
+.mr-step:focus-visible{outline:2.5px solid var(--amber-text);outline-offset:3px;border-radius:4px}
+/* asztali gépen: a hero a fejléc alatt rögzül, és a görgetés lépteti a három munkát */
+@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+  html.hero-b .mast{height:calc(100vh + 1500px);padding-block:0}
+  html.hero-b .mast-in{position:sticky;top:var(--hdr,68px);min-height:calc(100vh - var(--hdr,68px));align-content:center;padding-block:32px}
+  html.hero-b .mast-in>.mast-range{display:block;grid-column:2;grid-row:1/span 6;align-self:center;margin:0}
+}
+@media (min-width:1100px){html.hero-b .mast-in{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:48px}html.hero-b .mast-in>.mast-range{grid-column:2;grid-row:1/span 6;align-self:center;margin:0}}
 </style>
 <!-- bld:head:start -->
 <style data-bld>
@@ -645,6 +679,7 @@ html.bldu .b-hid{opacity:0}
   .b-ui,.b-hud,.b-skl{display:none!important}
 }
 </style>
+<script>/* Hero „B” prototípus: csak a ?hero=b címen */try{if(/[?&]hero=b(&|$)/.test(location.search))document.documentElement.classList.add('hero-b');}catch(e){}</script>
 <script>
 /* Építés-animáció: itt dől el, még az első kirajzolás előtt, hogy elindul-e.
    Indul: első látogatáskor, vagy ha a címben ?build=1 áll. Nem indul: visszatérő látogatónál,
@@ -712,6 +747,7 @@ html.bldu .b-hid{opacity:0}
 
 <main id="top">
 <section class="wrap mast">
+ <div class="mast-in">
   <span data-i18n="hero_eyebrow" class="label label--accent">Indépendant, développement IA pour particuliers et petites entreprises</span>
   <h1 data-i18n="hero_h1">De votre site web à votre propre IA, exécutée en local.</h1>
   <p data-i18n="hero_sub" class="sub">Sites web et hébergement, applications web sur mesure, et votre propre IA sur votre machine ou dans votre cloud. Chaque projet a une démo fonctionnelle et une vidéo, ici même sur la page.</p>
@@ -724,6 +760,25 @@ html.bldu .b-hid{opacity:0}
     <img data-i18n-a="alt:a_heroshot" data-pl="duwit" src="/images/duwit_fr.jpg" alt="La page d&#x27;accueil de Duwit : le formulaire qui lance une campagne à partir d&#x27;une phrase" width="1600" height="900" decoding="async">
     <figcaption><span data-i18n="hero_shot_cap">Mon dernier projet, Duwit : une campagne complète sur les réseaux sociaux à partir d'une phrase.</span> <a href="https://duwit.ai/" target="_blank" rel="noopener">duwit.ai</a></figcaption>
   </figure>
+  <p class="mast-replay"><a href="?build=1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="hero_replay">Regardez Claude construire cette page</span></a></p>
+  <figure class="mast-range" data-i18n-a="aria-label:a_mr" aria-label="Exemples de mon travail, du site web à l’IA locale">
+    <div class="mr-frame">
+      <div class="mr-stage is-on" data-step="0"><img data-i18n-a="alt:a_mr1" src="/images/villa_site.jpg" alt="Page d’accueil du site Villa Uno Balaton" width="1600" height="900" decoding="async"></div>
+      <div class="mr-stage" data-step="1"><video data-i18n-a="aria-label:a_erp" data-src="/videos/loricatus_erp_teaser.mp4" poster="images/erp_poster.jpg" muted loop playsinline preload="none" aria-label="Loricatus ERP — système de gestion d&#x27;entreprise, vidéo teaser"></video></div>
+      <div class="mr-stage" data-step="2"><video data-i18n-a="aria-label:a_proof" data-src="/videos/edti_studio_teaser.mp4" poster="images/ai_proof.jpg" muted loop playsinline preload="none" aria-label="EDTI Studio — interface IA de traitement vidéo en action"></video></div>
+    </div>
+    <figcaption class="mr-caps">
+      <p class="mr-cap is-on" data-step="0"><span data-i18n="mr_c1">Villa Uno Balaton : site de réservation sur son propre domaine.</span> <a href="https://villaunobalaton.hu" target="_blank" rel="noopener"><span data-i18n="mr_more">Voir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p class="mr-cap" data-step="1"><span data-i18n="mr_c2">Loricatus ERP : gestion d’entreprise pour le secteur du bâtiment.</span> <a href="#munkak"><span data-i18n="mr_more">Voir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p class="mr-cap" data-step="2"><span data-i18n="mr_c3">EDTI AI Workstation : quatre modèles d’IA enchaînés, exécutés en local.</span> <a href="#lokalis-ai"><span data-i18n="mr_more">Voir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </figcaption>
+    <div class="mr-steps" role="tablist">
+      <button type="button" role="tab" class="mr-step is-on" data-step="0" aria-selected="true"><i><b></b></i><span>1</span> <span data-i18n="mr_s1">Site web</span></button>
+      <button type="button" role="tab" class="mr-step" data-step="1" aria-selected="false"><i><b></b></i><span>2</span> <span data-i18n="mr_s2">Application web</span></button>
+      <button type="button" role="tab" class="mr-step" data-step="2" aria-selected="false"><i><b></b></i><span>3</span> <span data-i18n="mr_s3">IA locale</span></button>
+    </div>
+  </figure>
+ </div>
 </section>
 
 <!-- ===================== SZOLGÁLTATÁSOK ===================== -->
@@ -3326,6 +3381,52 @@ const triggerOfficeWorkflow = (function () {
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(m).then(done,function(){}); return; }
     var ta=document.createElement('textarea'); ta.value=m; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); });
+})();
+</script>
+
+<!-- Hero „B”: a görgetés lépteti a három munkát (weboldal → webalkalmazás → lokális AI); máshol koppintásra vált -->
+<script>
+(function(){
+  var root=document.documentElement; if(!root.classList.contains('hero-b')) return;
+  var sec=document.querySelector('.mast'), fig=document.querySelector('.mast-range'); if(!sec||!fig) return;
+  var stages=fig.querySelectorAll('.mr-stage'), caps=fig.querySelectorAll('.mr-cap'), steps=fig.querySelectorAll('.mr-step');
+  var hdr=document.getElementById('header'), cur=-1, N=stages.length, tick=false;
+  var mqPin=matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
+  // az újranézés linkje megtartja a prototípus kapcsolóját
+  var rl=document.querySelector('.mast-replay a'); if(rl) rl.setAttribute('href','?build=1&hero=b');
+  function hdrH(){ if(hdr) root.style.setProperty('--hdr',hdr.offsetHeight+'px'); }
+  function show(i){
+    if(i===cur) return; var prev=cur; cur=i;
+    for(var k=0;k<N;k++){
+      var on=k===i; stages[k].classList.toggle('is-on',on); stages[k].classList.toggle('was',k<i);
+      caps[k].classList.toggle('is-on',on); steps[k].classList.toggle('is-on',on); steps[k].classList.toggle('is-done',k<i);
+      steps[k].setAttribute('aria-selected',on?'true':'false');
+      stages[k].setAttribute('aria-hidden',on?'false':'true');
+      var v=stages[k].querySelector('video');
+      if(v){ if(on){ if(!v.getAttribute('src')) v.setAttribute('src',v.getAttribute('data-src')); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else if(!v.paused) v.pause(); }
+    }
+  }
+  function progress(){
+    tick=false;
+    if(!mqPin.matches){ for(var k=0;k<N;k++) steps[k].querySelector('b').style.width=''; return; }
+    var r=sec.getBoundingClientRect(), total=sec.offsetHeight-(innerHeight-(hdr?hdr.offsetHeight:0));
+    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+    var i=Math.min(N-1,Math.floor(p*N)); show(i);
+    var within=p*N-i;
+    for(var k=0;k<N;k++) steps[k].querySelector('b').style.width=(k<i?100:k===i?Math.round(within*100):0)+'%';
+  }
+  function onScroll(){ if(!tick){ tick=true; requestAnimationFrame(progress); } }
+  [].forEach.call(steps,function(b){ b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-step');
+    if(mqPin.matches){ var total=sec.offsetHeight-(innerHeight-(hdr?hdr.offsetHeight:0)); scrollTo({top:sec.offsetTop+(i+0.15)/N*total,behavior:'smooth'}); }
+    else show(i);
+  }); });
+  // a nem látható hero videója ne fusson
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ var v=stages[cur]&&stages[cur].querySelector('video'); if(!v) return; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); }).observe(fig);
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ hdrH(); onScroll(); });
+  if(mqPin.addEventListener) mqPin.addEventListener('change',onScroll);
+  hdrH(); show(0); progress();
 })();
 </script>
 

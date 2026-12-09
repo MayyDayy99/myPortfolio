@@ -494,6 +494,7 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
   .feat-media img,.feat-media video{position:absolute;inset:0;object-position:left top}
 }
 .feat-card .lead{font-size:var(--fs-md)}
+.feat-media video.vid-center{object-fit:contain;object-position:center;background:#0c1714}
 .feat-note{font-size:var(--fs-xs);color:var(--paper-dim);margin-top:10px}
 .btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 /* lapozó: a nyilak a kártyák mellett, nem rajtuk */
@@ -821,7 +822,7 @@ html.bldu .b-hid{opacity:0}
     <div class="featured" data-reveal>
       <article class="feat-card on-ink">
         <div class="feat-media">
-          <img data-i18n-a="alt:a_c2c" data-pl="duwit" loading="lazy" decoding="async" src="/images/duwit_es.jpg" alt="Página de inicio de Duwit: una campaña lista a partir de una frase, con el formulario de campaña al lado">
+          <video data-i18n-a="aria-label:a_c2c" class="vid-center" data-lazyvideo src="/videos/duwit_teaser.mp4" data-poster="/images/duwit_poster.jpg" muted loop playsinline preload="none" aria-label="Duwit, vídeo teaser: una campaña completa en redes sociales a partir de una frase"></video>
         </div>
         <div class="feat-body">
           <span data-i18n="feat2_eyebrow" class="label label--accent">Automatización de marketing</span>

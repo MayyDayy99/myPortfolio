@@ -494,6 +494,7 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
   .feat-media img,.feat-media video{position:absolute;inset:0;object-position:left top}
 }
 .feat-card .lead{font-size:var(--fs-md)}
+.feat-media video.vid-center{object-fit:contain;object-position:center;background:#0c1714}
 .feat-note{font-size:var(--fs-xs);color:var(--paper-dim);margin-top:10px}
 .btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 /* lapozó: a nyilak a kártyák mellett, nem rajtuk */
@@ -821,7 +822,7 @@ html.bldu .b-hid{opacity:0}
     <div class="featured" data-reveal>
       <article class="feat-card on-ink">
         <div class="feat-media">
-          <img data-i18n-a="alt:a_c2c" data-pl="duwit" loading="lazy" decoding="async" src="/images/duwit_en.jpg" alt="The Duwit landing page: a finished campaign from one sentence, with the campaign form beside it">
+          <video data-i18n-a="aria-label:a_c2c" class="vid-center" data-lazyvideo src="/videos/duwit_teaser.mp4" data-poster="/images/duwit_poster.jpg" muted loop playsinline preload="none" aria-label="Duwit teaser video: a complete social media campaign from one sentence"></video>
         </div>
         <div class="feat-body">
           <span data-i18n="feat2_eyebrow" class="label label--accent">Marketing automation</span>

@@ -59,11 +59,11 @@
   --amber:#c9822a;--amber-dark:#b8741f;--amber-soft:rgba(201,130,42,.1);
   --amber-text:#9d5f16; /* apró szöveg és ikon világos háttéren, WCAG AA */
   /* típusskála — 7 lépés */
-  --fs-2xs:.75rem;      /* apró kísérő szöveg */
+  --fs-2xs:.8125rem;      /* apró kísérő szöveg */
   --fs-xs:.8125rem;     /* meta, tagek, címkék, lábléc */
   --fs-sm:.9375rem;     /* kártya- és kisegítő szövegek */
   --fs-md:1.0625rem;    /* alap szövegméret */
-  --fs-lg:1.125rem;     /* leadek, kártya-címek */
+  --fs-lg:1.25rem;     /* leadek, kártya-címek */
   --fs-xl:clamp(1.5rem,1.15rem + 1.75vw,2.25rem);  /* minden h2 */
   --fs-2xl:clamp(2.25rem,1.35rem + 3.9vw,3.75rem); /* h1 */
   /* térközök — 4/8pt */
@@ -106,25 +106,25 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .label--accent{color:var(--muted)}
 .meta{font-family:var(--font);font-size:var(--fs-xs);color:var(--muted)}
 
-.btn{display:inline-flex;align-items:center;gap:.5em;padding:13px 22px;border-radius:var(--r-full);font-weight:500;font-size:1rem;border:1.5px solid transparent;cursor:pointer;transition:transform .15s var(--ease),background .2s,border-color .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:13px 22px;border-radius:var(--r-full);font-weight:500;font-size:var(--fs-md);border:1.5px solid transparent;cursor:pointer;transition:transform .15s var(--ease),background .2s,border-color .2s;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}}
 .btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.btn-primary:hover{background:#0c1a16}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{background:#0c1a16}}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--paper-3)}
-.btn-ghost:hover{border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--ink)}}
 .btn--sm{padding:9px 16px;font-size:var(--fs-sm)}
 .btn:active,.cat:active,.anim-go:active,.cine-btn:active,.btn-icon:active{transform:translateY(0) scale(.97);transition-duration:.08s}
 .btn-amber{background:var(--amber);color:var(--ink);border-color:var(--amber)}
-.btn-amber:hover{background:var(--amber-dark);border-color:var(--amber-dark)}
+@media (hover:hover) and (pointer:fine){.btn-amber:hover{background:var(--amber-dark);border-color:var(--amber-dark)}}
 .btn-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;padding:0;border-radius:50%;color:var(--muted);border:1px solid var(--paper-3);background:transparent;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.btn-icon:hover,.btn-icon:focus-visible{color:var(--ink);border-color:var(--ink-line);background:var(--paper-2);outline:none}
+.btn-icon:focus-visible{color:var(--ink);border-color:var(--ink-line);background:var(--paper-2);outline:none}@media (hover:hover) and (pointer:fine){.btn-icon:hover{color:var(--ink);border-color:var(--ink-line);background:var(--paper-2);outline:none}}
 .btn-icon svg{width:19px;height:19px;display:block}
 .btn--arrow::after{content:"\2192";transition:transform .2s var(--ease)}
-.btn--arrow:hover::after{transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.btn--arrow:hover::after{transform:translateX(3px)}}
 .on-ink .btn-ghost{color:var(--paper);border-color:var(--ink-line)}
-.on-ink .btn-ghost:hover{border-color:var(--paper-dim);background:rgba(255,255,255,.04)}
+@media (hover:hover) and (pointer:fine){.on-ink .btn-ghost:hover{border-color:var(--paper-dim);background:rgba(255,255,255,.04)}}
 .on-ink .btn-icon{color:var(--paper);border-color:var(--ink-line)}
-.on-ink .btn-icon:hover,.on-ink .btn-icon:focus-visible{color:var(--paper);border-color:var(--paper-dim);background:rgba(255,255,255,.04)}
+.on-ink .btn-icon:focus-visible{color:var(--paper);border-color:var(--paper-dim);background:rgba(255,255,255,.04)}@media (hover:hover) and (pointer:fine){.on-ink .btn-icon:hover{color:var(--paper);border-color:var(--paper-dim);background:rgba(255,255,255,.04)}}
 .badge{display:inline-flex;align-items:center;gap:.45em;font-family:var(--font);font-size:var(--fs-xs);font-weight:500;color:var(--ink);background:var(--paper);padding:5px 11px;border-radius:var(--r-full)}
 .badge--soft{color:var(--muted);background:var(--paper-2);border:1px solid var(--paper-3)}
 .proj-img .badge,.feat-media .badge{position:absolute;top:12px;left:12px;z-index:2}
@@ -143,23 +143,23 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .nav-right{display:flex;align-items:center;gap:18px}
 .head-contact{display:flex;align-items:center;gap:14px}
 .head-contact a{display:inline-flex;align-items:center;gap:.45em;font-family:var(--font);font-size:var(--fs-sm);color:var(--text);opacity:.82;transition:opacity .2s,color .2s;white-space:nowrap}
-.head-contact a:hover{opacity:1;color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.head-contact a:hover{opacity:1;color:var(--ink)}}
 .head-contact svg{width:15px;height:15px;color:var(--muted);flex:none}
 .nav-links{display:flex;align-items:center;gap:2px}
 .nav-links a{position:relative;font-size:var(--fs-sm);font-weight:500;padding:7px 10px;border-radius:var(--r-sm);color:var(--text);opacity:.85;transition:opacity .2s,background .2s;white-space:nowrap}
 .nav-links a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:50% 50%;transition:transform .3s var(--ease)}
 .nav-links a[aria-current]{opacity:1}
 .nav-links a[aria-current]::after{transform:scaleX(1)}
-.nav-links a:hover{opacity:1;background:var(--paper-2)}
+@media (hover:hover) and (pointer:fine){.nav-links a:hover{opacity:1;background:var(--paper-2)}}
 .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink)}
 .lang{position:relative}
 .lang-btn{display:inline-flex;align-items:center;gap:.4em;font-family:var(--font);font-size:var(--fs-xs);font-weight:500;color:var(--text);background:transparent;border:1px solid var(--paper-3);border-radius:var(--r-full);padding:7px 11px;cursor:pointer;transition:border-color .2s,background .2s}
-.lang-btn:hover{border-color:var(--ink-line);background:var(--paper-2)}
+@media (hover:hover) and (pointer:fine){.lang-btn:hover{border-color:var(--ink-line);background:var(--paper-2)}}
 .lang-btn svg{width:15px;height:15px;color:var(--muted);flex:none}
 .lang-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:150px;background:#fff;border:1px solid var(--paper-3);border-radius:var(--r-md);box-shadow:var(--e-2);padding:6px;margin:0;list-style:none;display:none;z-index:120}
 .lang.open .lang-menu{display:block}
 .lang-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1em;background:transparent;border:0;text-align:left;font-family:var(--font);font-size:var(--fs-sm);color:var(--text);padding:9px 11px;border-radius:var(--r-sm);cursor:pointer}
-.lang-menu button:hover{background:var(--paper-2)}
+@media (hover:hover) and (pointer:fine){.lang-menu button:hover{background:var(--paper-2)}}
 .lang-menu button[aria-selected="true"]{color:var(--ink);font-weight:600}
 .lang-menu button .tick{color:var(--ink);opacity:0}
 .lang-menu button[aria-selected="true"] .tick{opacity:1}
@@ -176,16 +176,16 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .sintro{color:var(--muted);max-width:var(--prose);margin-bottom:30px}
 
 /* ── szolgáltatások ── */
-.svc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap-grid);margin-top:6px}
-.svc-grid>.svc{flex:1 1 296px;max-width:344px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:var(--gap-grid);margin-top:6px}
+
 /* Átfordítható szolgáltatás-kártya. A két oldal ugyanabban a rácscellában ül,
    így a kártya magassága magától a hosszabbik oldalhoz igazodik. */
 .svc{position:relative;perspective:1100px}
 .svc-in{position:relative;display:grid;height:100%;transform-style:preserve-3d;transition:transform .55s var(--ease)}
 .svc-face{grid-area:1/1;display:flex;flex-direction:column;border:1px solid var(--paper-3);border-radius:var(--r-md);padding:var(--pad-card);background:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:box-shadow .2s var(--ease)}
 .svc-back{transform:rotateY(180deg);background:var(--ink);color:var(--paper);border-color:var(--ink-line)}
-.svc:hover .svc-face,.svc:focus-within .svc-face{box-shadow:var(--e-2)}
-.svc:hover .svc-in,.svc:focus-within .svc-in,.svc.is-flipped .svc-in{transform:rotateY(180deg)}
+.svc.is-flipped .svc-face{box-shadow:var(--e-2)}@media (hover:hover) and (pointer:fine){.svc:hover .svc-face{box-shadow:var(--e-2)}}
+.svc.is-flipped .svc-in{transform:rotateY(180deg)}
 .svc .ico{width:30px;height:30px;color:var(--ink);margin-bottom:16px;flex:none}
 .svc-back .ico{color:var(--paper-dim)}
 .svc b{display:block;font-family:var(--font);font-weight:600;font-size:var(--fs-md);margin-bottom:7px;letter-spacing:-.01em}
@@ -194,12 +194,12 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .svc-back p{color:rgba(239,241,236,.82)}
 .svc-more{margin-top:auto;padding-top:16px;font-size:var(--fs-sm);font-weight:500;color:var(--ink);display:flex;align-items:center;gap:6px}
 .svc-more svg{width:13px;height:13px;flex:none;transition:transform .3s var(--ease)}
-.svc:hover .svc-more svg,.svc.is-flipped .svc-more svg{transform:rotate(180deg)}
+.svc.is-flipped .svc-more svg{transform:rotate(180deg)}
 /* a teljes kártya kattintható, de billentyűzetről is elérhető */
 .svc-toggle{position:absolute;inset:0;z-index:3;border:0;padding:0;background:none;cursor:pointer;border-radius:var(--r-md);font:inherit;color:transparent;overflow:hidden;text-indent:-999em}
 .svc-toggle:focus-visible{outline:2.5px solid var(--amber-text);outline-offset:3px}
-@media (max-width:760px){.svc-grid>.svc{flex-basis:260px}}
-@media (max-width:560px){.svc-grid>.svc{flex-basis:100%;max-width:none}}
+@media (max-width:760px){.svc-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+@media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
 
 /* ── demó-figyelmeztető ablak ── */
 .modal-ov{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,28,24,.62);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
@@ -214,7 +214,7 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 
 /* ── mozi mód (nagyobb videó) ── */
 .cine-btn{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:9px;border:1px solid rgba(239,241,236,.28);border-radius:50%;background:rgba(15,28,24,.62);backdrop-filter:blur(6px);color:var(--paper);cursor:pointer;opacity:.82;transition:opacity .2s var(--ease),background .2s,border-color .2s}
-.cine-btn:hover,.cine-btn:focus-visible{opacity:1;background:rgba(15,28,24,.82);border-color:rgba(239,241,236,.7);outline:none}
+.cine-btn:focus-visible{opacity:1;background:rgba(15,28,24,.82);border-color:rgba(239,241,236,.7);outline:none}@media (hover:hover) and (pointer:fine){.cine-btn:hover{opacity:1;background:rgba(15,28,24,.82);border-color:rgba(239,241,236,.7);outline:none}}
 .cine-btn svg{width:16px;height:16px;display:block}
 .cine-ov{position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(10,18,15,.82);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s}
 .cine-ov.open{opacity:1;visibility:visible}
@@ -224,15 +224,15 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 /* kivétel: álló formátumú videó telefonon álló mozi-keretet kap (nem fekvőbe rakott állót) */
 .cine-box.cine-portrait{aspect-ratio:var(--car,9 / 16);width:min(94vw, calc(86vh * var(--arw,0.5625)));height:auto;max-height:86vh}
 .cine-close{position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(239,241,236,.28);border-radius:50%;background:rgba(15,28,24,.62);backdrop-filter:blur(6px);color:var(--paper);cursor:pointer;transition:background .2s,border-color .2s,transform .2s;opacity:.9}
-.cine-close:hover,.cine-close:focus-visible{background:var(--paper);border-color:var(--paper);color:var(--ink);opacity:1;transform:rotate(90deg);outline:none}
+.cine-close:focus-visible{background:var(--paper);border-color:var(--paper);color:var(--ink);opacity:1;transform:rotate(90deg);outline:none}@media (hover:hover) and (pointer:fine){.cine-close:hover{background:var(--paper);border-color:var(--paper);color:var(--ink);opacity:1;transform:rotate(90deg);outline:none}}
 .cine-close svg{width:19px;height:19px}
 
 /* ── típusgombok (szegmens-vezérlő) ── */
 .cat-wrap{display:flex;align-items:center;gap:var(--gap-list);margin-bottom:26px;flex-wrap:wrap}
 .cat-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;background:#fff;border:1px solid var(--paper-3);border-radius:var(--r-full)}
 .cat{font-family:var(--font);font-size:var(--fs-sm);font-weight:500;padding:9px 16px;border-radius:var(--r-full);border:0;background:transparent;color:var(--muted);cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:.5em;white-space:nowrap}
-.cat:hover{color:var(--ink);background:var(--paper-2)}
-.cat.active,.cat.active:hover{background:var(--ink);color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.cat:hover{color:var(--ink);background:var(--paper-2)}}
+.cat.active{background:var(--ink);color:var(--paper)}@media (hover:hover) and (pointer:fine){.cat.active:hover{background:var(--ink);color:var(--paper)}}
 .cat .c{font-size:var(--fs-xs);color:var(--muted);font-weight:400}
 .cat.active .c{color:var(--paper-dim)}
 
@@ -243,7 +243,7 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .track .proj{flex:0 0 340px;scroll-snap-align:start}
 .track .proj[hidden]{display:none}
 .cnav{position:absolute;top:34%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--paper-3);background:rgba(239,241,236,.9);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;transition:opacity .2s,border-color .2s,background .2s;box-shadow:var(--e-1)}
-.cnav:hover{border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.cnav:hover{border-color:var(--ink)}}
 .cnav.prev{left:-20px}.cnav.next{right:-20px}
 .cnav[disabled]{opacity:.3;cursor:default;box-shadow:none}
 .dots{display:flex;gap:9px;justify-content:center;margin-top:2px}
@@ -253,13 +253,13 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 
 /* kártya */
 .proj{display:flex;flex-direction:column;background:#fff;border:1px solid var(--paper-3);border-radius:var(--r);overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.proj:hover{transform:translateY(-2px);box-shadow:var(--e-2)}
+@media (hover:hover) and (pointer:fine){.proj:hover{transform:translateY(-2px);box-shadow:var(--e-2)}}
 .proj-img{aspect-ratio:16/9;background:var(--ink);border-bottom:1px solid var(--paper-3);position:relative}
-.edit-badge{position:absolute;top:8px;right:10px;z-index:3;display:inline-flex;align-items:center;min-height:28px;padding:5px 9px;border-radius:var(--r-full);background:rgba(15,28,24,.74);border:1px solid rgba(239,241,236,.22);color:var(--paper);font-family:var(--font);font-size:12px;font-weight:500;line-height:1;text-decoration:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow:hidden;transition:background .2s,border-color .2s,color .2s}
-.edit-badge .pen{font-size:12px;line-height:1}
+.edit-badge{position:absolute;top:8px;right:10px;z-index:3;display:inline-flex;align-items:center;min-height:28px;padding:5px 9px;border-radius:var(--r-full);background:rgba(15,28,24,.74);border:1px solid rgba(239,241,236,.22);color:var(--paper);font-family:var(--font);font-size:var(--fs-xs);font-weight:500;line-height:1;text-decoration:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow:hidden;transition:background .2s,border-color .2s,color .2s}
+.edit-badge .pen{font-size:var(--fs-xs);line-height:1}
 .edit-badge .lbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .28s ease,opacity .18s ease,margin .2s}
-.proj:hover .edit-badge{background:var(--paper);border-color:transparent;color:var(--ink)}
-.proj:hover .edit-badge .lbl{max-width:120px;opacity:1;margin-left:5px}
+@media (hover:hover) and (pointer:fine){.proj:hover .edit-badge{background:var(--paper);border-color:transparent;color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.proj:hover .edit-badge .lbl{max-width:120px;opacity:1;margin-left:5px}}
 .edit-badge:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (hover:none){.edit-badge .lbl{max-width:120px;opacity:1;margin-left:5px}.edit-badge{background:var(--paper);border-color:transparent;color:var(--ink)}}
 .proj-img img{width:100%;height:100%;object-fit:contain;background:var(--ink)}
@@ -289,7 +289,7 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 /* ── animáció-indító gombok a kártyán ── */
 .anim-launch{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:14px}
 .anim-go{font-family:var(--font);font-size:var(--fs-xs);font-weight:500;padding:8px 12px;border-radius:var(--r-full);border:1px solid var(--paper-3);background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),background .18s,color .18s,border-color .18s;display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
-.anim-go:hover,.anim-go:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-2px)}
+.anim-go:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-2px)}@media (hover:hover) and (pointer:fine){.anim-go:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-2px)}}
 .anim-go svg{width:15px;height:15px;color:inherit;flex:none}
 
 /* ── kiemelt (flagship) munka ── */
@@ -389,7 +389,7 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .contact .lead{color:var(--ink);margin:16px 0 30px;font-size:var(--fs-lg);max-width:var(--prose)}
 .contact .label{color:var(--ink)}
 .contact .btn-ghost{border-color:rgba(18,35,31,.34)}
-.contact .btn-ghost:hover{border-color:var(--ink);background:rgba(18,35,31,.06)}
+@media (hover:hover) and (pointer:fine){.contact .btn-ghost:hover{border-color:var(--ink);background:rgba(18,35,31,.06)}}
 .contact :focus-visible{outline-color:var(--ink)}
 .contact ::selection{background:var(--ink);color:var(--amber)}
 .clinks{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -404,9 +404,9 @@ p,.lead,.sintro,.fa{text-wrap:pretty}
 .prose{max-width:var(--prose)}
 .muted{color:var(--muted)}
 .label+h2{margin-top:var(--sp-3)}
-.footer-nav{display:flex;gap:2px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:-10px}
 .footer-nav a{padding:7px 10px;border-radius:var(--r-sm);color:var(--paper-dim);font-size:var(--fs-sm);transition:color .2s,background .2s}
-.footer-nav a:hover{color:var(--paper);background:var(--ink-soft)}
+@media (hover:hover) and (pointer:fine){.footer-nav a:hover{color:var(--paper);background:var(--ink-soft)}}
 body.reveal-ready [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 body.reveal-ready [data-reveal].in{opacity:1;transform:none}
 /* a rácsok gyerekei finom hullámban érkeznek, nem egy tömbben */
@@ -470,6 +470,47 @@ body.reveal-ready .svc-grid[data-reveal]>.svc:nth-child(5){transition-delay:.28s
   body.reveal-ready .svc-grid[data-reveal]>.svc{opacity:1;transform:none;transition:none}
   .track{scroll-behavior:auto}
 }
+
+/* ═══ UX-javítások ═══ */
+/* fejléc: egy gomb a telefonszám és az e-mail helyett */
+.head-cta{flex:none;margin-left:4px}
+@media (max-width:420px){.head-cta{padding:8px 12px}}
+/* hero: jobb oldalon a legutóbbi munka valódi képernyője */
+.mast-link{display:inline-flex;align-items:center;gap:.4em;padding:13px 6px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--paper-3);text-underline-offset:5px}
+.mast-link svg{width:16px;height:16px}
+.mast-shot{display:none;margin:0}
+.mast-shot img{display:block;width:100%;height:auto;border-radius:var(--r-md);border:1px solid var(--paper-3);box-shadow:var(--e-2)}
+.mast-shot figcaption{margin-top:12px;font-size:var(--fs-xs);color:var(--muted)}
+.mast-shot figcaption a{display:inline-block;padding:4px 2px;margin:-4px 0;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:1100px){
+  .mast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:start}
+  .mast>*{grid-column:1}
+  .mast>.mast-shot{display:block;grid-column:2;grid-row:1/span 5;align-self:center}
+}
+/* kiemelt kártyák: a kép kitölti a kártya magasságát, nincs üres sáv fölötte */
+@media (min-width:761px){
+  .feat-card{align-items:stretch}
+  .feat-media{aspect-ratio:auto;min-height:100%}
+  .feat-media img,.feat-media video{position:absolute;inset:0;object-position:left top}
+}
+.feat-card .lead{font-size:var(--fs-md)}
+.feat-note{font-size:var(--fs-xs);color:var(--paper-dim);margin-top:10px}
+.btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+/* lapozó: a nyilak a kártyák mellett, nem rajtuk */
+@media (min-width:1360px){.cnav.prev{left:-60px}.cnav.next{right:-60px}}
+.allwork{display:flex;gap:var(--gap-list);flex-wrap:wrap}
+/* lokális AI: a képaláírás balra zárt, telefonon a kép nagyítva */
+.proof-cap{text-align:left;margin-inline:0;max-width:var(--prose)}
+@media (max-width:560px){.lab .shot video{aspect-ratio:4/3;object-fit:cover;object-position:center top}}
+/* rólam: az eszköztár ide költözött */
+.about-kit-label{display:block;margin-top:var(--sp-6)}
+.about-kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 24px;margin-top:8px}
+.about-kit span{border:0;border-top:1px solid var(--paper-3);border-radius:0;padding:9px 0;font-size:var(--fs-sm);color:var(--text);background:none}
+/* kapcsolat: a cím látható és másolható */
+.cmail{margin-top:var(--sp-5);font-size:var(--fs-sm);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.cmail a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.copy-mail{font:inherit;font-size:var(--fs-xs);font-weight:500;color:var(--ink);background:transparent;border:1.5px solid rgba(18,35,31,.35);border-radius:var(--r-full);padding:6px 12px;cursor:pointer}
+.copy-mail:active{transform:scale(.97)}
 </style>
 <!-- bld:head:start -->
 <style data-bld>
@@ -582,12 +623,12 @@ html.bldu .b-hid{opacity:0}
 .b-txt span{color:#6b6a66;font-size:12.5px;margin-left:8px}
 .b-pct{flex:none;min-width:32px;text-align:right;font:600 11.5px/1 var(--font);font-variant-numeric:tabular-nums;color:#d97757}
 .b-skip{flex:none;min-height:34px;appearance:none;-webkit-appearance:none;border:1px solid rgba(18,35,31,.14);background:#f6f5f1;color:#1c1b19;font:600 12px/1 var(--font);padding:8px 12px;border-radius:999px;cursor:pointer}
-.b-skip:hover{background:#eceae4}
+@media (hover:hover) and (pointer:fine){.b-skip:hover{background:#eceae4}}
 .b-skip:focus-visible{outline:2px solid #d97757;outline-offset:2px}
 .b-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(217,119,87,.16)}
 .b-bar i{display:block;height:100%;background:#d97757;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
 .footer-small .b-replay{display:inline-block;margin-left:10px;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.footer-small .b-replay:hover,.footer-small .b-replay:focus-visible{color:var(--paper)}
+.footer-small .b-replay:focus-visible{color:var(--paper)}@media (hover:hover) and (pointer:fine){.footer-small .b-replay:hover{color:var(--paper)}}
 @media (max-width:560px){
   .b-cur b{font-size:10.5px;padding:3px 7px 4px}
   .b-cur.aid b{font-size:9.5px}
@@ -646,10 +687,7 @@ html.bldu .b-hid{opacity:0}
         <a data-i18n="nav_services" href="#szolgaltatasok">Services</a>
         <a data-i18n="nav_works" href="#munkak">Work</a>
         <a data-i18n="nav_local" href="#lokalis-ai">Local AI</a>
-        <a data-i18n="nav_edu" href="#oktatas">Training</a>
         <a data-i18n="nav_about" href="#rolam">About</a>
-        <a data-i18n="nav_process" href="#folyamat">Process</a>
-        <a data-i18n="nav_faq" href="#gyik">FAQ</a>
         <a data-i18n="nav_blog" href="/blog/">Blog</a>
       </nav>
       <div class="lang" id="lang">
@@ -663,10 +701,7 @@ html.bldu .b-hid{opacity:0}
           <li><button type="button" data-lang="fr" role="option" aria-selected="false">Français<span class="tick">✓</span></button></li>
         </ul>
       </div>
-      <div class="head-contact">
-        <a data-i18n-a="aria-label:a_phone" class="hc-phone" href="tel:+36205493710" aria-label="Phone: +36 20 549 3710"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="hc-txt">+36 20 549 3710</span></a>
-        <a class="hc-mail" href="mailto:pr.nemes@gmail.com" aria-label="E-mail: pr.nemes@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span class="hc-txt">pr.nemes@gmail.com</span></a>
-      </div>
+      <a data-i18n="cta_quote" class="btn btn-primary btn--sm head-cta" href="#kapcsolat">Get a quote</a>
       <button data-i18n-a="aria-label:a_menu" class="nav-toggle" id="toggle" aria-label="Menu" aria-expanded="false">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -678,12 +713,16 @@ html.bldu .b-hid{opacity:0}
 <section class="wrap mast">
   <span data-i18n="hero_eyebrow" class="label label--accent">Freelancer, AI development for individuals and small businesses</span>
   <h1 data-i18n="hero_h1">From your website to your own, locally running AI.</h1>
-  <p data-i18n="hero_sub" class="sub">Websites and hosting, custom web apps, and your own AI on your machine or in your cloud. Pick what interests you. Every project has a working demo and video right here on the page.</p>
+  <p data-i18n="hero_sub" class="sub">Websites and hosting, custom web apps, and your own AI on your machine or in your cloud. Every project has a working demo and video right here on the page.</p>
   <div class="mast-cta">
     <a data-i18n="cta_offer" class="btn btn-amber btn--arrow" href="#kapcsolat">Request a free quote</a>
-    <a data-i18n="nav_works" class="btn btn-ghost" href="#munkak">Work</a>
+    <a class="mast-link" href="#munkak"><span data-i18n="nav_works">Work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
-  <p class="mast-trust meta">Loricatus Group · Óbudai Egyetem · PPKE-ITK</p>
+  <p data-i18n="hero_trust" class="mast-trust meta">Client: Loricatus Group. Studied at Óbuda University and PPKE-ITK.</p>
+  <figure class="mast-shot">
+    <img data-i18n-a="alt:a_heroshot" data-pl="duwit" src="/images/duwit_en.jpg" alt="The Duwit landing page: the form that starts a campaign from one sentence" width="1600" height="900" decoding="async">
+    <figcaption><span data-i18n="hero_shot_cap">My latest project, Duwit: a complete social media campaign from one sentence.</span> <a href="https://duwit.ai/" target="_blank" rel="noopener">duwit.ai</a></figcaption>
+  </figure>
 </section>
 
 <!-- ===================== SZOLGÁLTATÁSOK ===================== -->
@@ -743,7 +782,7 @@ html.bldu .b-hid{opacity:0}
           </div>
           <div class="svc-face svc-back">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/></svg>
-            <b data-i18n="svc4_t">Training</b><p data-i18n="svc4_b">We practise on your own tasks, not on theory. From the basics to setting up your own, locally running AI. One to one or for your team, at your pace.</p>
+            <b data-i18n="svc4_t">Training</b><p data-i18n="svc4_b">We practise on your own tasks, not on theory. From the basics to setting up your own, locally running AI. One to one or for your team, at your pace. Formats: one-to-one mentoring, company workshops and local AI for advanced users.</p>
           </div>
         </div>
         <button class="svc-toggle" type="button" aria-pressed="false" data-i18n="svc_toggle">Show details</button>
@@ -772,7 +811,7 @@ html.bldu .b-hid{opacity:0}
     <div class="shead" data-reveal><h2 data-i18n="works_h2">My work</h2></div>
     <p data-i18n="works_intro" class="sintro" data-reveal>Pick the type that interests you and browse the projects. Swipe on mobile, use the arrows on desktop.</p>
 
-    <!-- ══════════ KIEMELT MUNKÁK (Click2CAST, Loricatus ERP) ══════════
+    <!-- ══════════ KIEMELT MUNKÁK (Duwit, Loricatus ERP) ══════════
          A Loricatus ERP kártyájáról a demóra vezető gomb le van véve: a kártyán a teaser videó és a forráskód-ikon maradt.
          Ha vissza kell tenni, a kártya .feat-links sorának elejére kerül egy
            <a data-i18n="cta_demo" class="btn btn-amber erp-demo-link" href="[a demó címe]">Live demo</a>
@@ -782,29 +821,27 @@ html.bldu .b-hid{opacity:0}
     <div class="featured" data-reveal>
       <article class="feat-card on-ink">
         <div class="feat-media">
-          <span data-i18n="badge_waitlist" class="badge">Opening soon</span>
-          <img data-i18n-a="alt:a_c2c" loading="lazy" decoding="async" src="/images/click2cast.jpg" alt="Click2CAST — the product landing page: a finished campaign from one sentence, next to the campaign board with posts awaiting approval">
+          <img data-i18n-a="alt:a_c2c" data-pl="duwit" loading="lazy" decoding="async" src="/images/duwit_en.jpg" alt="The Duwit landing page: a finished campaign from one sentence, with the campaign form beside it">
         </div>
         <div class="feat-body">
           <span data-i18n="feat2_eyebrow" class="label label--accent">Marketing automation</span>
-          <h3 data-i18n="p_c2c_h">Click2CAST, campaign planner for small businesses</h3>
-          <p data-i18n="p_c2c_d" class="lead">You describe in one sentence what is happening at your place, and it works out the posts, the channels and the days: every platform gets it in its own voice, with an image made for it. A single board shows what is waiting for approval — until you say yes, nothing goes out. Channels are connected with your own account, it never asks for a password, and every step can be read back from the log.</p>
+          <h3 data-i18n="p_c2c_h">Duwit, automated social media marketing for small businesses</h3>
+          <p data-i18n="p_c2c_d" class="lead">You tell it in one sentence what you want to say, and Duwit writes the posts, makes the images and videos, and prepares them for more than ten channels, each in its own voice. A single board shows what is waiting for approval, and nothing goes out until you say yes. You connect the channels with your own accounts, it never asks for a password, and every step can be read back in the log.</p>
           <div class="tags"><span>Next.js</span><span>Supabase</span><span>n8n</span><span>MCP</span><span data-i18n="t_aicontent">AI content</span><span data-i18n="t_approval">Approval flow</span></div>
           <div class="feat-links">
-            <a data-i18n="cta_live" class="btn btn-amber" href="https://campaign.maydayprod.app/">Live site</a>
-            <a data-i18n="cta_quote" class="btn btn-ghost" href="#kapcsolat">Get a quote</a>
+            <a data-i18n="cta_live" class="btn btn-light" href="https://duwit.ai/" target="_blank" rel="noopener">Live site</a>
           </div>
         </div>
       </article>
       <article class="feat-card on-ink">
         <div class="feat-media">
-          <span data-i18n="badge_demo" class="badge">Demo with simulated data</span>
           <video data-i18n-a="aria-label:a_erp" data-lazyvideo src="/videos/loricatus_erp_teaser.mp4" data-pl="erp_poster" data-poster="/images/erp_poster_en.jpg" muted loop playsinline preload="none" aria-label="Loricatus ERP — business management system, teaser video"></video>
         </div>
         <div class="feat-body">
           <span data-i18n="feat_eyebrow" class="label label--accent">Business management, DIMOP grant</span>
           <h3 data-i18n="feat_h3">Loricatus ERP, business management system</h3>
           <p data-i18n="feat_lead" class="lead">A complete business management system for construction companies, delivered under a DIMOP grant, from clients through projects to invoicing and commissions.</p>
+          <p data-i18n="badge_demo" class="feat-note">Demo with simulated data</p>
           <p data-i18n="feat_client" class="feat-client">A satisfied, recurring client of mine: <b>Loricatus Group</b>.</p>
           <div class="tags"><span>ERP</span><span>DIMOP</span><span>Next.js</span><span>React</span><span>TypeScript</span></div>
           <div class="feat-links">
@@ -856,7 +893,7 @@ html.bldu .b-hid{opacity:0}
 
         <article class="proj proj--portrait" data-cat="web">
           <div class="proj-img"><video data-i18n-a="aria-label:a_motion" data-lazyvideo data-pl="motion_poster" src="/videos/motion_teaser.mp4" data-poster="/images/motion_poster_en.jpg" muted loop playsinline preload="none" aria-label="From website to motion graphics — SVG animation teaser"></video></div>
-          <div class="proj-body"><div class="meta"><span data-i18n="m_motion">Motion graphics</span><span>SVG · HTML5</span></div><h3 data-i18n="motion_h">From website to motion graphics</h3><p data-i18n="motion_d">Short animated promo and explainer videos from your website or brand. Animated logo, hero animation, social-media motion graphics, built lightweight on SVG and HTML, as fast-loading files. I made one for the click2bim.com site as well. If the motion on this page looks familiar, that is no accident.</p><div class="tags"><span data-i18n="t_svganim">SVG animation</span><span>Motion</span><span data-i18n="t_promo">Promo video</span><span data-i18n="t_social">Social media</span></div><div class="plinks"><a data-i18n="cta_live" class="btn btn-primary btn--sm" href="https://click2bim.com/" target="_blank" rel="noopener">Live site</a><a data-i18n="cta_quote" class="btn btn-ghost btn--sm" href="#kapcsolat">Get a quote</a></div></div>
+          <div class="proj-body"><div class="meta"><span data-i18n="m_motion">Motion graphics</span><span>SVG · HTML5</span></div><h3 data-i18n="motion_h">From website to motion graphics</h3><p data-i18n="motion_d">Short animated promo and explainer videos from your website or brand. Animated logo, hero animation, social-media motion graphics, built lightweight on SVG and HTML, as fast-loading files. I made one for the click2bim.com site as well. If the motion on this page looks familiar, that is no accident.</p><div class="tags"><span data-i18n="t_svganim">SVG animation</span><span>Motion</span><span data-i18n="t_promo">Promo video</span><span data-i18n="t_social">Social media</span></div><div class="plinks"><a data-i18n="cta_live" class="btn btn-primary btn--sm" href="https://click2bim.com/" target="_blank" rel="noopener">Live site</a></div></div>
         </article>
         <!-- ═══ WEBALKALMAZÁSOK ═══ -->
         <article class="proj proj--portrait" data-cat="app">
@@ -913,7 +950,7 @@ html.bldu .b-hid{opacity:0}
         </article>
         <article class="proj" data-cat="local">
           <div class="proj-img"><img data-i18n-a="alt:a_mcp" loading="lazy" decoding="async" data-pl="mcp_poster" src="/images/mcp_poster_en.jpg" alt="AI inside your software — integration with Revit, Blender and Unity"></div>
-          <div class="proj-body"><div class="meta"><span data-i18n="m_mcp">Software integration</span><span data-i18n="m_mcp2">MCP · desktop software</span></div><h3 data-i18n="mcp_h">The AI works inside your own software</h3><p data-i18n="mcp_d">I connect the AI to the program you use every day, and from then on you simply describe what you want. In Revit it lists or renames families and generates schedules, in Blender it assembles scenes and batch-renders, in Unity it generates prefabs and level pieces. I have worked with all three. If your program has an API or can be scripted, there is a good chance I can do the same for it.</p><div class="tags"><span>Revit</span><span>Blender</span><span>Unity</span><span>MCP</span><span data-i18n="t_anyapi">Any API</span></div><div class="plinks"><a data-i18n="cta_quote" class="btn btn-primary btn--sm" href="#kapcsolat">Get a quote</a></div></div>
+          <div class="proj-body"><div class="meta"><span data-i18n="m_mcp">Software integration</span><span data-i18n="m_mcp2">MCP · desktop software</span></div><h3 data-i18n="mcp_h">The AI works inside your own software</h3><p data-i18n="mcp_d">I connect the AI to the program you use every day, and from then on you simply describe what you want. In Revit it lists or renames families and generates schedules, in Blender it assembles scenes and batch-renders, in Unity it generates prefabs and level pieces. I have worked with all three. If your program has an API or can be scripted, there is a good chance I can do the same for it.</p><div class="tags"><span>Revit</span><span>Blender</span><span>Unity</span><span>MCP</span><span data-i18n="t_anyapi">Any API</span></div></div>
         </article>
         <article class="proj" data-cat="local">
           <div class="proj-img proj-img--browser"><img data-i18n-a="alt:a_comfy" loading="lazy" decoding="async" src="/images/comfyui.jpg" alt="ComfyUI node-based workflow: Load Checkpoint → CLIP Text Encode → KSampler → VAE Decode → Save Image"></div>
@@ -925,7 +962,7 @@ html.bldu .b-hid{opacity:0}
         </article>
         <article class="proj" data-cat="local">
           <div class="proj-img"><img data-i18n-a="alt:a_n8n" loading="lazy" decoding="async" src="/images/n8n.jpg" alt="n8n — workflow automation"></div>
-          <div class="proj-body"><div class="meta"><span data-i18n="m_n8n">Workflow automation</span><span>n8n · self-hosted</span></div><h3 data-i18n="n8n_h">Custom automations with n8n</h3><p data-i18n="n8n_d">Automating repetitive tasks with your own self-hosted n8n, tailored exactly to your workflow, and your data stays with you. I build things like a grant and tender monitor, automatic social-media posting, a chatbot and a voice assistant, email and invoicing flows, or connecting your systems together.</p><div class="tags"><span>n8n</span><span data-i18n="t_grantwatch">Grant monitor</span><span data-i18n="t_chatbot">Chatbot</span><span data-i18n="t_voice">Voice assistant</span><span data-i18n="t_social">Social media</span></div><div class="plinks"><a data-i18n="cta_quote" class="btn btn-primary btn--sm" href="#kapcsolat">Get a quote</a></div></div>
+          <div class="proj-body"><div class="meta"><span data-i18n="m_n8n">Workflow automation</span><span>n8n · self-hosted</span></div><h3 data-i18n="n8n_h">Custom automations with n8n</h3><p data-i18n="n8n_d">Automating repetitive tasks with your own self-hosted n8n, tailored exactly to your workflow, and your data stays with you. I build things like a grant and tender monitor, automatic social-media posting, a chatbot and a voice assistant, email and invoicing flows, or connecting your systems together.</p><div class="tags"><span>n8n</span><span data-i18n="t_grantwatch">Grant monitor</span><span data-i18n="t_chatbot">Chatbot</span><span data-i18n="t_voice">Voice assistant</span><span data-i18n="t_social">Social media</span></div></div>
         </article>
 
       </div>
@@ -937,6 +974,7 @@ html.bldu .b-hid{opacity:0}
     <div class="dots" id="dots" aria-hidden="true"></div>
 
     <div class="allwork" data-reveal>
+      <a data-i18n="cta_quote" class="btn btn-primary" href="#kapcsolat">Get a quote</a>
       <a data-i18n="allwork" href="https://github.com/MayyDayy99" class="btn btn-ghost">All projects on GitHub</a>
     </div>
   </div>
@@ -979,29 +1017,6 @@ html.bldu .b-hid{opacity:0}
   </div>
 </section>
 
-<!-- ESZKÖZTÁR -->
-<section class="section kit" id="amivel">
-  <div class="wrap" data-reveal>
-    <span data-i18n="kit_label" class="label">Toolbox</span>
-    <div class="tags">
-      <span>Python</span><span>OpenAI / Claude API</span><span>LangChain / RAG</span><span>Ollama · vLLM · LocalAI</span><span>React / Node</span><span>SQL / Pandas</span><span>Stable Diffusion</span><span>Whisper</span><span>REST API-k</span><span>Docker</span><span>HuggingFace</span>
-    </div>
-  </div>
-</section>
-
-<!-- OKTATÁS -->
-<section class="section" id="oktatas">
-  <div class="wrap">
-    <div class="shead" data-reveal><h2 data-i18n="edu_h2">Training</h2></div>
-    <p data-i18n="edu_intro" data-reveal class="prose muted">I also offer training. What I've learned on projects I'm glad to pass on, clearly and without jargon. From the basics to advanced local AI setups.</p>
-    <div class="teach-line">
-      <div class="tcard" data-reveal><b data-i18n="edu1_t">One-on-one mentoring</b><p data-i18n="edu1_d">1:1 consultation through your own tasks, from the ground up.</p></div>
-      <div class="tcard" data-reveal><b data-i18n="edu2_t">Company workshop</b><p data-i18n="edu2_d">Hands-on training for teams. Tools, prompting, automation.</p></div>
-      <div class="tcard" data-reveal><b data-i18n="edu3_t">Local AI for advanced users</b><p data-i18n="edu3_d">Running your own models and assembling pipelines in practice.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- RÓLAM -->
 <section class="section section--alt" id="rolam">
   <div class="wrap about" data-reveal>
@@ -1010,7 +1025,8 @@ html.bldu .b-hid{opacity:0}
       <span data-i18n="about_label" class="label">About</span>
       <h2>Nemes Péter</h2>
       <p data-i18n="about_p1">I work on AI solutions, with an engineering and project-management background. As a freelancer I work mainly with individuals and small businesses, in direct contact and at your pace.</p>
-      <p data-i18n="about_p2">Every project comes with handover and a short training session, so you can easily manage it yourself afterwards.</p>
+      <span data-i18n="kit_label" class="label about-kit-label">Toolbox</span>
+      <div class="tags about-kit"><span>Python</span><span>OpenAI / Claude API</span><span>LangChain / RAG</span><span>Ollama · vLLM · LocalAI</span><span>React / Node</span><span>SQL / Pandas</span><span>Stable Diffusion</span><span>Whisper</span><span>REST API-k</span><span>Docker</span><span>HuggingFace</span></div>
     </div>
   </div>
 </section>
@@ -1059,6 +1075,8 @@ html.bldu .b-hid{opacity:0}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn
       </a>
     </div>
+    <p class="cmail"><span data-i18n="mail_label">Or write directly:</span> <a href="mailto:pr.nemes@gmail.com">pr.nemes@gmail.com</a>
+      <button class="copy-mail" type="button" data-mail="pr.nemes@gmail.com"><span data-i18n="copy_mail">Copy address</span><span data-i18n="copied" hidden>Copied</span></button></p>
   </div>
 </section>
 </main>
@@ -1070,6 +1088,8 @@ html.bldu .b-hid{opacity:0}
       <nav class="footer-nav">
         <a data-i18n="nav_works" href="#munkak">Work</a>
         <a data-i18n="nav_local" href="#lokalis-ai">Local AI</a>
+        <a data-i18n="nav_process" href="#folyamat">Process</a>
+        <a data-i18n="nav_faq" href="#gyik">FAQ</a>
         <a data-i18n="nav_blog" href="/blog/">Blog</a><a data-i18n="foot_contact" href="#kapcsolat">Contact</a>
       </nav>
     </div>
@@ -3295,6 +3315,19 @@ const triggerOfficeWorkflow = (function () {
 })();
 </script>
 
+<!-- Kapcsolat: az e-mail-cím másolása, ha nincs beállított levelezőprogram -->
+<script>
+(function(){
+  var b=document.querySelector('.copy-mail'); if(!b) return;
+  var s=b.querySelectorAll('span'), t=null;
+  function done(){ s[0].hidden=true; s[1].hidden=false; clearTimeout(t); t=setTimeout(function(){ s[0].hidden=false; s[1].hidden=true; },2200); }
+  b.addEventListener('click',function(){ var m=b.getAttribute('data-mail');
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(m).then(done,function(){}); return; }
+    var ta=document.createElement('textarea'); ta.value=m; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); });
+})();
+</script>
+
 <!-- Fejléc-navigáció: finoman jelöli, melyik szekciónál jár a látogató -->
 <script>
 (function(){
@@ -3304,8 +3337,9 @@ const triggerOfficeWorkflow = (function () {
   var current=null, ticking=false;
   function update(){
     ticking=false;
-    var y=window.scrollY+110, pick=null;   /* 110: fejléc + kis ráhagyás */
-    for(var i=0;i<map.length;i++){ if(map[i].el.offsetTop<=y) pick=map[i].a; }
+    /* az a szakasz számít, amelyik a képernyő felső harmadán áthalad; a menüben nem szereplő szakaszoknál semmi sem világít */
+    var y=window.scrollY+Math.min(innerHeight*0.35,320), pick=null;
+    for(var i=0;i<map.length;i++){ var t=map[i].el.offsetTop, b=t+map[i].el.offsetHeight; if(t<=y && y<b) pick=map[i].a; }
     /* az oldal legalján a Kapcsolat felé már a GYIK maradjon jelölve, de ha
        a hero tetején állunk, ne világítson semmi */
     if(pick===current) return;

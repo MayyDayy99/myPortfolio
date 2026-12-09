@@ -19,7 +19,7 @@ Bemutatkozó és céges oldalak, saját kézzel, a tárhely beállításával eg
 Foglaló, nyilvántartó, vezérlő vagy játék, pontosan a te folyamatodra szabva.
 
 ### Lokális / privát AI
-Saját „ChatGPT" és bármilyen nyílt modell a te gépeden vagy felhődben. Az adat nálad marad.
+Saját „ChatGPT” és bármilyen nyílt modell a te gépeden vagy felhődben. Az adat nálad marad.
 
 ### Oktatás
 1:1 mentorálás és céges workshop, az alapoktól a haladó, lokális AI-setupokig.

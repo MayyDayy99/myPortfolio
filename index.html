@@ -679,7 +679,7 @@ html.bldu .b-hid{opacity:0}
   .b-ui,.b-hud,.b-skl{display:none!important}
 }
 </style>
-<script>/* Hero „B” prototípus: csak a ?hero=b címen */try{if(/[?&]hero=b(&|$)/.test(location.search))document.documentElement.classList.add('hero-b');}catch(e){}</script>
+<script>/* Görgetésre lejátszódó hero (hero-b) az alap; a régi, statikus hero a ?hero=a címen látszik */try{if(!/[?&]hero=a(&|$)/.test(location.search))document.documentElement.classList.add('hero-b');}catch(e){}</script>
 <script>
 /* Építés-animáció: itt dől el, még az első kirajzolás előtt, hogy elindul-e.
    Indul: első látogatáskor, vagy ha a címben ?build=1 áll. Nem indul: visszatérő látogatónál,
@@ -3452,8 +3452,6 @@ const triggerOfficeWorkflow = (function () {
   var stages=fig.querySelectorAll('.mr-stage'), caps=fig.querySelectorAll('.mr-cap'), steps=fig.querySelectorAll('.mr-step');
   var hdr=document.getElementById('header'), cur=-1, N=stages.length, tick=false;
   var mqPin=matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)');
-  // az újranézés linkje megtartja a prototípus kapcsolóját
-  var rl=document.querySelector('.mast-replay a'); if(rl) rl.setAttribute('href','?build=1&hero=b');
   function hdrH(){ if(hdr) root.style.setProperty('--hdr',hdr.offsetHeight+'px'); }
   function show(i){
     if(i===cur) return; var prev=cur; cur=i;
